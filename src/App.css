@@ -1,0 +1,323 @@
+/* Base Styles - Inherited from index.css */
+
+.app {
+  min-height: 100vh;
+  background: linear-gradient(180deg, var(--bg-primary) 0%, #0d1128 50%, var(--bg-primary) 100%);
+  position: relative;
+  overflow-x: hidden;
+}
+
+.app::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+  animation: pulse 15s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Header */
+.header {
+  padding: 80px 0 60px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.header-content h1 {
+  margin-bottom: 16px;
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 900;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.header-subtitle {
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  color: var(--text-secondary);
+  animation: fadeInUp 0.8s ease 0.2s forwards;
+  opacity: 0;
+}
+
+/* Search Section */
+.search-section {
+  padding: 24px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.search-wrapper {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.search-input {
+  width: 100%;
+  padding: 20px 24px;
+  background: rgba(20, 25, 50, 0.9);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  color: var(--text-primary);
+  font-family: 'Cairo', sans-serif;
+  font-size: 1.125rem;
+  transition: all var(--transition-normal);
+  backdrop-filter: blur(10px);
+  text-align: center;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--text-accent);
+  box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Category Filter */
+.category-filter {
+  padding: 32px 0;
+  position: sticky;
+  top: 0;
+  background: rgba(10, 14, 39, 0.9);
+  z-index: 10;
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(10px);
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.filter-btn {
+  padding: 10px 20px;
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: 'Cairo', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.filter-btn.active {
+  box-shadow: var(--shadow-md);
+  color: white;
+  border-color: transparent;
+}
+
+/* Main Content */
+.main-content {
+  padding: 48px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.category-section {
+  margin-bottom: 64px;
+  animation: fadeInUp 0.6s ease forwards;
+  opacity: 0;
+}
+
+.category-title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  margin-bottom: 32px;
+  font-weight: 900;
+  border-right: 6px solid;
+  padding-right: 20px;
+  display: inline-block;
+}
+
+/* Questions Grid */
+.questions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 768px) {
+  .questions-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.question-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+}
+
+.question-card:hover {
+  border-color: rgba(102, 126, 234, 0.5);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.question-card.expanded {
+  grid-column: 1 / -1;
+  background: rgba(20, 25, 50, 0.98);
+  border-color: var(--text-accent);
+}
+
+.question-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  cursor: pointer;
+}
+
+.question-text {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.expand-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-gradient);
+  border-radius: 50%;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.short-answer {
+  margin-top: 12px;
+}
+
+.answer-summary {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  border-right: 4px solid var(--text-accent);
+  padding-right: 15px;
+  line-height: 1.6;
+}
+
+/* Detailed View */
+.detailed-view {
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 1px solid var(--border-color);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .detailed-view {
+    grid-template-columns: 1fr;
+  }
+}
+
+.detail-section {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  height: 100%;
+}
+
+.detail-section h4 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.detail-section p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.problem-box {
+  background: rgba(250, 112, 154, 0.08);
+  border-right: 4px solid #fa709a;
+}
+
+.explanation-box {
+  background: rgba(67, 233, 123, 0.08);
+  border-right: 4px solid #43e97b;
+  grid-column: span 2;
+}
+
+@media (max-width: 1024px) {
+  .explanation-box {
+    grid-column: span 1;
+  }
+}
+
+.search-box {
+  background: rgba(79, 172, 254, 0.08);
+  border-right: 4px solid #4facfe;
+  grid-column: span 2;
+}
+
+@media (max-width: 1024px) {
+  .search-box {
+    grid-column: span 1;
+  }
+}
+
+.keyword-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.keyword-tag {
+  padding: 8px 16px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 30px;
+  font-size: 0.9rem;
+  color: var(--text-accent);
+  font-weight: 600;
+}
+
+/* Footer */
+.footer {
+  padding: 60px 0;
+  text-align: center;
+  border-top: 1px solid var(--border-color);
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background: var(--primary-gradient);
+  border-radius: 20px;
+  margin: 10px 5px;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

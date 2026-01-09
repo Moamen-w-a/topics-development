@@ -1,0 +1,227 @@
+{
+    "categories": [
+        {
+            "id": "general",
+            "title": "🧠 مفاهيم هندسية عامة",
+            "gradient": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+            "image": "/images/frontend-hero.png",
+            "questions": [
+                {
+                    "id": "front-end-developer",
+                    "q": "يعني إيه Front-End Developer بمفهوم 2026؟",
+                    "a": "هو مهندس تجربة المستخدم التقنية، مش بس شخص بيحول تصميم لكود.",
+                    "problem": "الواجهات بقت معقدة جداً، وبقت بتحتاج مهارات في الـ Performance والـ Security والـ State Management مش بس HTML و CSS.",
+                    "details": "وظيفته تضمن إن التطبيق سريع (Web Vitals)، سهل الوصول لكل الناس (A11y)، وبيشتغل بكفاءة على موبايل ضعيف أو إنترنت بطيء.",
+                    "searchKeywords": [
+                        "Web Vitals",
+                        "Design Systems",
+                        "Advanced UX flow"
+                    ],
+                    "category": "general"
+                },
+                {
+                    "id": "http-versions",
+                    "q": "إيه الفرق بين HTTP/1.1 و HTTP/2 و HTTP/3؟",
+                    "a": "هي مستويات سرعة الإنترنت؛ كل نسخة أحدث بتبعت الملفات أسرع وبكفاءة أعلى.",
+                    "problem": "زمان الـ HTTP/1.1 كان بيبعت ملف واحد في المرة، وده كان بيخلي المواقع بطيئة. النسخ الجديدة حلت المشكلة دي.",
+                    "details": "HTTP/2 جاب ميزة الـ Multiplexing (ارسال ملفات كتير في قناة واحدة). HTTP/3 جاب بروتوكول QUIC اللي بيخلي المواقع تفتح طيران حتى لو في فقد في البيانات (Packet loss).",
+                    "searchKeywords": [
+                        "Multiplexing",
+                        "TCP vs UDP",
+                        "QUIC Protocol"
+                    ],
+                    "category": "general"
+                }
+            ]
+        },
+        {
+            "id": "javascript",
+            "title": "⚙️ JavaScript - المستوى العميق",
+            "gradient": "linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)",
+            "image": "/images/js-react.png",
+            "questions": [
+                {
+                    "id": "event-loop-deep",
+                    "q": "إزاي الـ Event Loop بيتعامل مع الـ Microtasks والـ Macrotasks؟",
+                    "a": "هو المنظم اللي بيحدد مين يتنفذ الأول؛ والـ Microtasks (زي Promises) ليها الأولوية القصوى.",
+                    "problem": "لو مش فاهم الترتيب، هتلاقي كود الـ Promise بيتنفذ قبل الـ setTimeout حتى لو التايمر صفر، وده ممكن يبوظ منطق التطبيق.",
+                    "details": "الـ Event Loop بيخلص الـ Synchronous كود الأول، بعدين يمسح كل الـ Microtasks queue بالكامل، وبعدين ياخد 'واحدة' بس من الـ Macrotasks (زي setTimeout).",
+                    "searchKeywords": [
+                        "Microtask Queue",
+                        "Task Queue (Macrotasks)",
+                        "Call Stack",
+                        "Concurrency Model"
+                    ],
+                    "category": "javascript"
+                },
+                {
+                    "id": "prototypal-inheritance",
+                    "q": "يعني إيه Prototypal Inheritance؟",
+                    "a": "هي الطريقة اللي JS بتخلي الأشياء تورث من بعضها بدون Class حقيقي (تحت الكواليس).",
+                    "problem": "الـ JavaScript معندهاش Classes زي Java، هي بتستخدم الـ Prototype، لو مش فاهم ده مش هتعرف إزاي الـ Arrays عندها ميثودز زي .map().",
+                    "details": "كل Object في JS عنده رابط خفي بـ Object تاني اسمه Prototype. لما تطلب خاصية مش موجودة، JS بتدور عليها في السلسلة دي (Prototype Chain) لحد ما تلاقيها أو توصل لـ null.",
+                    "searchKeywords": [
+                        "__proto__ vs prototype",
+                        "Prototype Chain",
+                        "Object.create()"
+                    ],
+                    "category": "javascript"
+                },
+                {
+                    "id": "debounce-vs-throttle",
+                    "q": "الفرق بين Debouncing و Throttling؟",
+                    "a": "Debounce بيستنى لحد ما تبطل فعل، و Throttle بيسمح بفعل واحد كل مدة زمنية.",
+                    "problem": "لو عملت Search بيجيب بيانات كل ما المستخدم يكتب حرف، السيرفر هيقع. لازم نتحكم في عدد الطلبات.",
+                    "details": "Debounce: مفيد في الـ Search (نبعت الطلب لما المستخدم يخلص كتابة). Throttle: مفيد في الـ Scroll (نحدث مكان العنصر كل 100ms مثلاً مهما كان السكرول سريع).",
+                    "searchKeywords": [
+                        "Performance Bottlenecks",
+                        "Event Rate Limiting",
+                        "Lodash implementation"
+                    ],
+                    "category": "javascript"
+                },
+                {
+                    "id": "currying",
+                    "q": "يعني إيه Function Currying؟",
+                    "a": "تحويل دالة بتاخد معاملين لدالة بتاخد معامل واحد وبترجع دالة تانية للمعامل التاني.",
+                    "problem": "أحياناً بتحتاج تثبيت جزء من البيانات في دالة وإرسال الباقي لاحقاً (Partial Application).",
+                    "details": "بدل f(a, b) بتبقا f(a)(b). ده مفيد جداً في الـ Functional Programming وفي عمل دوال متخصصة من دوال عامة.",
+                    "searchKeywords": [
+                        "Higher Order Functions",
+                        "Partial Application",
+                        "Closure Application"
+                    ],
+                    "category": "javascript"
+                }
+            ]
+        },
+        {
+            "id": "react",
+            "title": "⚛️ React - احتراف الـ Performance",
+            "gradient": "linear-gradient(135deg, #fa709a 0%, #fee140 100%)",
+            "image": "/images/js-react.png",
+            "questions": [
+                {
+                    "id": "memoization",
+                    "q": "إمتى أستخدم useMemo و useCallback؟",
+                    "a": "لو عندك عملية حسابية تقيلة (useMemo) أو بتبعت Function لـ Child (useCallback) عشان تمنع الـ Re-render الملوش لازمة.",
+                    "problem": "كل ما الـ Component Parent يحصله ريندر، كل الـ Functions اللي جواه بتتكريت من جديد، وده بيخلي الـ Children اللي واخدينها يحصلهم ريندر هما كمان حتى لو مفيش تغيير.",
+                    "details": "useMemo بتحفظ 'قيمة' (Value)، و useCallback بتحفظ 'دالة' (Function Reference). متستخدمهومش في كل حتة لأن ليهم تكلفة في الـ Memory، استخدمهم بس لما يكون في مشكلة Performance حقيقية.",
+                    "searchKeywords": [
+                        "React.memo",
+                        "Referential Equality",
+                        "Expensive Computations"
+                    ],
+                    "category": "react"
+                },
+                {
+                    "id": "custom-hooks-logic",
+                    "q": "ليه الـ Custom Hooks هي أقوى ميزة في React؟",
+                    "a": "لأنها بتسمح لك تفصل الـ Logic بتاعك عن الـ UI وتعيد استخدامه في أي مكان.",
+                    "problem": "لو عندك كود بيجيب بيانات من API وموجود في 5 صفحات، لو حبيت تغيره هتلف على الخمسة. بالـ Custom Hook هتغيره في مكان واحد.",
+                    "details": "الـ Custom Hook هي مجرد Function بتبدأ بكلمة 'use' وبتقدر تستخدم جواها Hooks تانية زي useState و useEffect. هي بتخلي الكود بتاعك Clean و Modular.",
+                    "searchKeywords": [
+                        "Logic Extraction",
+                        "Hook Composition",
+                        "DRY in React"
+                    ],
+                    "category": "react"
+                },
+                {
+                    "id": "react-reconciliation",
+                    "q": "إزاي الـ Reconciliation و الـ Diffing Algorithm بيشتغلوا؟",
+                    "a": "هي الخوارزمية اللي ريأكت بيستخدمها عشان يقارن الـ Virtual DOM بالـ DOM الحقيقي ويحدث التغييرات بس.",
+                    "problem": "تخيل لو عندك قائمة فيها 1000 عنصر وغيرت واحد، لو ريأكت مسح الألف ورسمهم تاني، الموقع هيهنج.",
+                    "details": "ريأكت بيمشي على الشجرة (Tree) وبيقارن النوع (Type) والـ Key. لو النوع اتغير بيمسح اللي فات ويبدأ من جديد. لو النوع هوا هوا بس الـ Attributes اتغيرت، بيحدث الـ Attributes بس. وده سر قوة الـ Key في الـ Lists.",
+                    "searchKeywords": [
+                        "Virtual DOM Tree",
+                        "Heuristic Algorithm",
+                        "Complexity O(n)"
+                    ],
+                    "category": "react"
+                }
+            ]
+        },
+        {
+            "id": "tailwind",
+            "title": "🎨 Tailwind CSS - كفاءة التنسيق",
+            "gradient": "linear-gradient(135deg, #38bdf8 0%, #1d4ed8 100%)",
+            "image": "/images/tailwind-hero.png",
+            "questions": [
+                {
+                    "id": "utility-first",
+                    "q": "يعني إيه Utility-First CSS؟ وليه أحسن من الـ CSS العادي؟",
+                    "a": "بدل ما تكتب ستايل لكل عنصر في ملف خارجي، بتستخدم كلاسات جاهزة وصغيرة بتادي غرضها فوراً.",
+                    "problem": "في الـ CSS العادي، ملفات الستايل بتكبر جداً وصعب تمسح القديم منها خوفاً من كسر حاجة تانية. تيلويند بيحل المشكلة دي.",
+                    "details": "تيلويند بيديك سرعة رهيبة في الـ Prototyping، والميزة الأهم إن حجم ملف الـ CSS النهائي بيكون صغير جداً بفضل الـ JIT Engine اللي بياخد بس الكلاسات اللي استخدمتها.",
+                    "searchKeywords": [
+                        "Atomic CSS",
+                        "JIT (Just-In-Time) Engine",
+                        "Developer Experience (DX)"
+                    ],
+                    "category": "tailwind"
+                },
+                {
+                    "id": "tailwind-customization",
+                    "q": "إزاي أعمل Custom Theme في Tailwind؟",
+                    "a": "عن طريق ملف tailwind.config.js، تقدر تضيف ألوانك وخطوطك ومقاساتك الخاصة.",
+                    "problem": "لو العميل طلب لون 'بنفسجي ملكي' مش موجود في درجات تيلويند، لازم تعرف تضيفه صح عشان تقدر تستخدمه كـ text-royal-purple.",
+                    "details": "داخل الـ `theme.extend` تقدر تفتح مجال لإضافات جديدة بدون ما تمسح الستايل الأصلي بتاع تيلويند. ده بيخلي البراند بتاعك متناسق في كل الموقع.",
+                    "searchKeywords": [
+                        "Configuration file",
+                        "Design Tokens",
+                        "Theme Extension"
+                    ],
+                    "category": "tailwind"
+                },
+                {
+                    "id": "tailwind-apply",
+                    "q": "إمتى أستخدم @apply في Tailwind؟",
+                    "a": "لما تلاقي نفسك بتكرر مجموعة كلاسات كتير جداً وعايز تجمعهم في كلاس واحد منطقي.",
+                    "problem": "لو عندك أزرار كتير في الصفحة، وكل برميل واخد 10 كلاسات، الكود بيبقى زحمة جداً وصعب القراءة.",
+                    "details": "باستخدام @apply في ملف الـ CSS، تقدر تعمل .btn { @apply px-4 py-2 bg-blue-500 ... }. لكن استخدمها بحذر عشان متفقدش ميزة الـ Utility-first الأساسية.",
+                    "searchKeywords": [
+                        "CSS Extraction",
+                        "Component Clutter",
+                        "Abstraction balance"
+                    ],
+                    "category": "tailwind"
+                }
+            ]
+        },
+        {
+            "id": "advanced-mindset",
+            "title": "🧪 عقلية مبرمج الـ Senior",
+            "gradient": "linear-gradient(135deg, #0f172a 0%, #334155 100%)",
+            "image": "/images/mindset-hero.png",
+            "questions": [
+                {
+                    "id": "tech-debt",
+                    "q": "يعني إيه Technical Debt (الدين التقني)؟",
+                    "a": "هو قرار إنك تكتب كود 'سريع وقذر' دلوقتي عشان تخلص، بس هتدفع تمنه وقت ومجهود أكتر في المستقبل.",
+                    "problem": "ضغط المواعيد بيخلينا نكتب كود مش منظم. لو معملناش Refactor، المشروع هيوصل لمرحلة 'المستحيل تعديله'.",
+                    "details": "الـ Senior بيفهم متى يقبل بالدين التقني ومتى لازم يكتب كود مثالي. الإدارة الصح للدين ده هي اللي بتفرق بين شركة بتكبر وشركة مشروعها بيموت.",
+                    "searchKeywords": [
+                        "Code Refactoring",
+                        "Software Lifecycle",
+                        "Agile Development"
+                    ],
+                    "category": "advanced-mindset"
+                },
+                {
+                    "id": "system-design-intro",
+                    "q": "ليه مطور الـ Front-End لازم يفهم System Design؟",
+                    "a": "عشان يقدر يبني تطبيقات 'Scale' وتتحمل ملايين المستخدمين بدون ما تقع من جهة الـ Browser.",
+                    "problem": "الـ Front-End مش بس شكل؛ هو التعامل مع الـ Caching، الـ Offline support، الـ Micro-frontends، وإزاي البيانات بتتحرك في السيستم بالكامل.",
+                    "details": "فهم إزاي الـ CDN بيشتغل، وازاي الـ State بتتوزع، وإزاي بنعمل Optimistic UI Update، ده اللي بيخليك مبرمج تقيل ومطلوب في الشركات الكبيرة.",
+                    "searchKeywords": [
+                        "State Machines",
+                        "Micro Frontends",
+                        "Client-side Caching"
+                    ],
+                    "category": "advanced-mindset"
+                }
+            ]
+        }
+    ]
+}
